@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Contact Us</h1>
+
+<section>
+    <h2>Send us a message</h2>
+
+    <div>
+        <label>Name:</label><br>
+        <input type="text" id="name" placeholder="Your name">
+    </div>
+    <br>
+    <div>
+        <label>Email:</label><br>
+        <input type="email" id="email" placeholder="your@email.com">
+    </div>
+    <br>
+    <div>
+        <label>Subject:</label><br>
+        <select id="subject" onchange="trackSubject(this.value)">
+            <option value="">Select a topic</option>
+            <option value="sales">Sales Inquiry</option>
+            <option value="support">Technical Support</option>
+            <option value="billing">Billing Question</option>
+            <option value="feedback">Feedback</option>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Message:</label><br>
+        <textarea id="message" rows="4" cols="40" placeholder="Your message..."></textarea>
+    </div>
+    <br>
+    <button onclick="submitForm()">Send Message</button>
+</section>
+
+<hr>
+
+<section>
+    <h2>Other ways to reach us</h2>
+    <button onclick="openChat()">Live Chat</button>
+    <button onclick="scheduleDemo()">Schedule Demo</button>
+</section>
+
+<script>
+    function trackSubject(subject) {
+        if (subject) {
+            posthog.capture('contact_subject_selected', { subject: subject });
+        }
+    }
+
+    function submitForm() {
+        const data = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            subject: document.getElementById('subject').value,
+            message_length: document.getElementById('message').value.length
+        };
+        posthog.capture('contact_form_submitted', data);
+        alert('Message sent!');
+    }
+
+    function openChat() {
+        posthog.capture('live_chat_opened');
+        alert('Opening live chat...');
+    }
+
+    function scheduleDemo() {
+        posthog.capture('demo_scheduled_clicked');
+        alert('Opening calendar...');
+    }
+</script>
+{% endblock %}

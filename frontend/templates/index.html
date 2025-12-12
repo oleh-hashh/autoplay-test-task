@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome to Demo App</h1>
+<p>This page has PostHog tracking enabled via .env config.</p>
+
+<section>
+    <h2>Search</h2>
+    <input type="text" id="search" placeholder="Search something..." onkeyup="handleSearch(this.value)">
+    <button onclick="submitSearch()">Search</button>
+</section>
+
+<section>
+    <h2>Quick Actions</h2>
+    <button onclick="trackAction('get_started')">Get Started</button>
+    <button onclick="trackAction('learn_more')">Learn More</button>
+    <button onclick="trackAction('watch_demo')">Watch Demo</button>
+</section>
+
+<section>
+    <h2>Newsletter</h2>
+    <input type="email" id="email" placeholder="Enter your email">
+    <button onclick="subscribe()">Subscribe</button>
+</section>
+
+<script>
+    function handleSearch(value) {
+        if (value.length > 2) {
+            posthog.capture('search_typed', { query: value });
+        }
+    }
+
+    function submitSearch() {
+        const query = document.getElementById('search').value;
+        posthog.capture('search_submitted', { query: query });
+        alert('Searched for: ' + query);
+    }
+
+    function trackAction(action) {
+        posthog.capture('button_clicked', { action: action });
+        alert('Action: ' + action);
+    }
+
+    function subscribe() {
+        const email = document.getElementById('email').value;
+        posthog.capture('newsletter_subscribed', { email: email });
+        alert('Subscribed: ' + email);
+    }
+</script>
+{% endblock %}

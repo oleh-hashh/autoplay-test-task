@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Features</h1>
+
+<section>
+    <h2>Analytics Dashboard</h2>
+    <p>Real-time analytics and insights</p>
+    <button onclick="learnMore('analytics')">Learn More</button>
+    <button onclick="tryFeature('analytics')">Try It</button>
+</section>
+
+<section>
+    <h2>Team Collaboration</h2>
+    <p>Work together seamlessly</p>
+    <button onclick="learnMore('collaboration')">Learn More</button>
+    <button onclick="tryFeature('collaboration')">Try It</button>
+</section>
+
+<section>
+    <h2>API Access</h2>
+    <p>Full REST API for integrations</p>
+    <button onclick="learnMore('api')">Learn More</button>
+    <button onclick="viewDocs()">View Docs</button>
+</section>
+
+<script>
+    function learnMore(feature) {
+        posthog.capture('feature_learn_more', { feature: feature });
+        alert('Learning about: ' + feature);
+    }
+
+    function tryFeature(feature) {
+        posthog.capture('feature_tried', { feature: feature });
+        alert('Trying feature: ' + feature);
+    }
+
+    function viewDocs() {
+        posthog.capture('docs_viewed', { section: 'api' });
+        alert('Opening documentation...');
+    }
+</script>
+{% endblock %}

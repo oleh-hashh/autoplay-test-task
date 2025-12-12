@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Pricing</h1>
+
+<section>
+    <h2>Free Plan</h2>
+    <p>$0/month - Basic features</p>
+    <button onclick="selectPlan('free')">Select Free</button>
+</section>
+
+<section>
+    <h2>Pro Plan</h2>
+    <p>$29/month - Advanced features</p>
+    <button onclick="selectPlan('pro')">Select Pro</button>
+</section>
+
+<section>
+    <h2>Enterprise Plan</h2>
+    <p>$99/month - All features</p>
+    <button onclick="selectPlan('enterprise')">Select Enterprise</button>
+</section>
+
+<hr>
+
+<section>
+    <h2>Compare Plans</h2>
+    <button onclick="comparePlans()">View Comparison</button>
+    <button onclick="contactSales()">Contact Sales</button>
+</section>
+
+<script>
+    function selectPlan(plan) {
+        posthog.capture('plan_selected', { plan: plan, price: plan === 'free' ? 0 : plan === 'pro' ? 29 : 99 });
+        alert('Selected plan: ' + plan);
+    }
+
+    function comparePlans() {
+        posthog.capture('compare_plans_clicked');
+        alert('Comparing plans...');
+    }
+
+    function contactSales() {
+        posthog.capture('contact_sales_clicked', { from_page: 'pricing' });
+        alert('Contacting sales...');
+    }
+</script>
+{% endblock %}
